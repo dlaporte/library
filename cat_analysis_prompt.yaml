@@ -1,0 +1,23 @@
+name: cat-analysis-prompt
+type: prompt
+description: Prompt for analyzing if an image contains a cat and identifying breed
+labels:
+- llm
+- prompt
+- cat
+- detection
+inputs:
+- name: image_key
+  type: str
+  required: true
+  description: null
+outputs:
+- name: prompt_text
+  type: str
+  description: null
+data:
+  type: inline
+  content: "\n{\n  \"template\": \"Analyze this image ({image_key}). Is there a cat\
+    \ in this image? If yes, identify the breed or describe the type of cat. If there\
+    \ are multiple cats, list all of them. If there is no cat, simply respond 'No\
+    \ cat detected.'\"\n}\n"
